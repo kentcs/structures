@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try Trinket</title>
+<meta name="description" content="Write and run a first Trinket program in your browser.">
+<link rel="stylesheet" href="style.css">
+<script defer src="play.js"></script>
+</head>
+<body>
+<main>
+<header><p class="eyebrow">THE TRINKET PLAYGROUND</p><h1>Try Trinket</h1>
+<p>Run <code>seeds.t</code>, then change <code>24</code> to <code>17</code>. What do you expect to happen?</p></header>
+<div class="workbench">
+<aside aria-label="Program files">
+<details open id="files"><summary>Files</summary>
+<nav aria-label="Examples">
+<button type="button" data-file="seeds.t" aria-pressed="true">seeds.t</button>
+<button type="button" data-file="hello.t" aria-pressed="false">hello.t</button>
+</nav></details>
+</aside>
+<section class="editor-pane" aria-label="Editor">
+<div class="bar"><label for="editor" id="filename">seeds.t</label>
+<div class="actions"><button id="run" type="button">Run</button><button id="stop" type="button" disabled>Stop</button></div></div>
+<textarea id="editor" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" aria-describedby="hint"></textarea>
+</section>
+<section class="output-pane" aria-labelledby="output-label">
+<div class="bar"><h2 id="output-label">Output</h2><span id="status" role="status">Ready</span></div>
+<pre id="output" tabindex="0">Tap Run to see what your program prints.</pre>
+</section>
+</div>
+<p id="hint" class="hint">Ctrl+Enter or Command+Enter runs the current file. This preview runs in your browser. It doesn't open a system shell or accept interactive input.</p>
+<noscript>Enable JavaScript to run Trinket in this page.</noscript>
+</main>
+</body>
+</html>

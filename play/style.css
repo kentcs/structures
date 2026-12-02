@@ -1,0 +1,33 @@
+:root { color-scheme: dark; --base:#10151c; --pane:#171f29; --border:#354354; --text:#f1f5fc; --quiet:#b7c5d4; --mint:#a0e9c6; }
+* { box-sizing:border-box }
+body { margin:0; background:var(--base); color:var(--text); font:1rem/1.5 system-ui,sans-serif }
+main { max-width:74rem; margin:auto; padding:clamp(.8rem, 3vw, 2rem) }
+header { padding:.25rem 0 1.15rem }
+header p { margin:.4rem 0 0; color:var(--quiet) }
+header .eyebrow { color:var(--mint); font-weight:650; letter-spacing:.13em; font-size:.875rem }
+h1 { font-size:clamp(2rem, 5vw, 3.3rem); line-height:1.1; margin:.25rem 0 }
+h2 { font:inherit; font-weight:650; margin:0 }
+button,summary { font:inherit; cursor:pointer; min-height:2.75rem }
+button { padding:.45rem .9rem; border:1px solid var(--border); border-radius:.4rem; background:#202c38; color:var(--text) }
+button:disabled { opacity:.5; cursor:default }
+:focus-visible { outline:2px solid var(--mint); outline-offset:2px }
+.workbench { display:grid; grid-template-columns:11rem minmax(0,1fr); grid-template-areas:"files edit" "files output"; border:1px solid var(--border); border-radius:.65rem; overflow:hidden; background:var(--pane) }
+aside { grid-area:files; border-right:1px solid var(--border); padding:.65rem; background:#131c26 }
+summary { padding:.55rem .45rem; color:var(--quiet); font-weight:650 }
+nav { display:grid; gap:.35rem }
+nav button { text-align:left; font-family:ui-monospace,monospace }
+nav button[aria-pressed="true"] { border-color:var(--mint); color:var(--mint) }
+.editor-pane { grid-area:edit; min-width:0 }
+.output-pane { grid-area:output; border-top:1px solid var(--border); min-width:0 }
+.bar { display:flex; justify-content:space-between; align-items:center; min-height:3.3rem; gap:.5rem; padding:.25rem .8rem; border-bottom:1px solid var(--border) }
+.actions { display:flex; gap:.45rem }
+#run { background:var(--mint); color:#102219; border-color:var(--mint); font-weight:750 }
+#editor { display:block; width:100%; min-height:17rem; padding:.8rem; border:0; margin:0; resize:vertical; background:#0f1721; color:var(--text); font:1rem/1.45 ui-monospace,SFMono-Regular,monospace; tab-size:4; white-space:pre; overflow:auto; border-radius:0 }
+pre { min-height:6rem; max-height:14rem; overflow:auto; padding:.8rem; margin:0; font:1rem/1.45 ui-monospace,SFMono-Regular,monospace; white-space:pre-wrap; overflow-wrap:anywhere }
+#status,.hint { color:var(--quiet); font-size:.9rem }
+@media(max-width:42rem) {
+.workbench { grid-template-columns:minmax(0,1fr); grid-template-areas:"files" "edit" "output" }
+aside { border-right:0; border-bottom:1px solid var(--border); padding:.15rem .65rem }
+nav { display:flex; flex-wrap:wrap; padding:0 .4rem .5rem }
+#editor { min-height:17rem }
+}
