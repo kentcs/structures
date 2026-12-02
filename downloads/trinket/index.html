@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Trinket for Codespaces</title>
+<style>
+body {font: 1.1rem/1.55 system-ui,sans-serif; max-width: 46rem; margin: 3rem auto; padding: 0 1rem; color: #25233b}
+h1 {color:#5543a2} pre {background:#f1eff9; padding:1rem; overflow-x:auto}
+</style>
+<main>
+<p><a href="../../index.html">Back to the course</a></p>
+<h1>Download Trinket for Codespaces</h1>
+<p><a href="trinket-1.0.5-linux.zip" download>Download Trinket 1.0.5 for Linux (.zip)</a>
+(<a href="trinket-1.0.5-linux.zip.sha256">SHA-256 checksum</a>).</p>
+<p>The ZIP includes x86-64 and ARM64 executables and an installer. No Go or sudo is needed.</p>
+<p>To download and install it directly in your Codespace, run:</p>
+<pre><code>curl -fLO https://kentcs.github.io/structures/downloads/trinket/trinket-1.0.5-linux.zip
+unzip trinket-1.0.5-linux.zip
+bash trinket-1.0.5-linux/install-trinket.sh
+export PATH="$HOME/.local/bin:$PATH"
+trinket --version</code></pre>
+<p>If you already downloaded the ZIP into the Codespace, start at <code>unzip</code>.</p>
+<p>The last command should print <code>Trinket 1.0.5</code>. In a new terminal,
+use <code>~/.local/bin/trinket</code> if the shorter command is not on your PATH.</p>
+</main>
+</html>
