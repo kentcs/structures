@@ -1,0 +1,115 @@
+package main
+
+import (
+	"bytes"
+	"encoding/base64"
+	"fmt"
+	"strings"
+	"syscall/js"
+)
+
+type browser_output struct{ bytes.Buffer }
+
+func (out *browser_output) Write(data []byte) (int, error) {
+	const limit = 65536
+	if len(data) > limit-out.Len() {
+		return 0, fmt.Errorf("output limit reached")
+	}
+	return out.Buffer.Write(data)
+}
+
+// Transfer a workspace between JavaScript and the Go runner.
+func get_workspace(value js.Value) (workspace, error) {
+	fs := workspace{}
+	keys := js.Global().Get("Object").Call("keys", value)
+	for i := range keys.Length() {
+		name := keys.Index(i).String()
+		entry := value.Get(name)
+		if entry.IsNull() {
+			fs[name] = nil
+		} else {
+			data, err := decode_file(entry.String())
+			if err != nil {
+				return nil, err
+			}
+			fs[name] = data
+		}
+	}
+	return fs, fs.validate()
+}
+
+func send_workspace(fs workspace) js.Value {
+	files := js.Global().Get("Object").Call("create", js.Null())
+	for name, data := range fs {
+		if data == nil {
+			files.Set(name, js.Null())
+		} else {
+			files.Set(name, base64.StdEncoding.EncodeToString(*data))
+		}
+	}
+	return files
+}
+
+func run_browser(fs workspace, filename string) map[string]any {
+	run_files = fs
+	defer func() { run_files = nil }()
+	var output, diagnostics browser_output
+	tree, err := read_program(filename, true)
+	status := 1
+	if err == nil {
+		e := new_evaluator(strings.NewReader(""), &output, &diagnostics)
+		delete(e.builtins, "collector")
+		status, err = e.run(tree, filename)
+	}
+	if err != nil {
+		status = 1
+		fmt.Fprintln(&diagnostics, err)
+	}
+	return map[string]any{"output": output.String(), "errors": diagnostics.String(),
+		"status": status}
+}
+
+func browser_operation(_ js.Value, args []js.Value) any {
+	settings := args[0]
+	op := settings.Get("op").String()
+	if op == "import" {
+		input := settings.Get("data")
+		if input.Length() > archive_bytes {
+			return map[string]any{"error": "ZIP exceeds 3 MiB"}
+		}
+		data := make([]byte, input.Length())
+		js.CopyBytesToGo(data, input)
+		fs, err := unpack_workspace(data)
+		if err != nil {
+			return map[string]any{"error": err.Error()}
+		}
+		return map[string]any{"files": send_workspace(fs)}
+	}
+	fs, err := get_workspace(settings.Get("files"))
+	if err != nil {
+		return map[string]any{"error": err.Error()}
+	}
+	switch op {
+	case "export":
+		data, err := pack_workspace(fs)
+		if err != nil {
+			return map[string]any{"error": err.Error()}
+		}
+		array := js.Global().Get("Uint8Array").New(len(data))
+		js.CopyBytesToJS(array, data)
+		return map[string]any{"data": array}
+	case "run":
+		filename, err := browser_resolve("", settings.Get("file").String())
+		if err != nil {
+			return map[string]any{"error": err.Error()}
+		}
+		return run_browser(fs, filename)
+	}
+	return map[string]any{"error": "Unknown operation"}
+}
+
+func main() {
+	callback := js.FuncOf(browser_operation)
+	js.Global().Set("trinketOperation", callback)
+	select {}
+}

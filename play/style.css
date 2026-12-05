@@ -31,3 +31,25 @@ aside { border-right:0; border-bottom:1px solid var(--border); padding:.15rem .6
 nav { display:flex; flex-wrap:wrap; padding:0 .4rem .5rem }
 #editor { min-height:17rem }
 }
+
+/* Workspace controls and file tree. */
+.workspace-bar { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+#zip-download { color:var(--mint); padding:.4rem .15rem; }
+#saved,#workspace-message { color:var(--quiet); font-size:.9rem; }
+#workspace-message { margin:.45rem 0 .65rem; min-height:1.35rem; overflow-wrap:anywhere; }
+.workbench { grid-template-columns:minmax(0,1fr) minmax(13rem,18rem); grid-template-areas:"edit files" "output files"; }
+aside { border-right:0; border-left:1px solid var(--border); min-width:0; }
+.file-actions { display:flex; gap:.35rem; flex-wrap:wrap; margin:0 0 .45rem; }
+.file-actions button { padding:.35rem .55rem; }
+#tree { display:grid; gap:.2rem; max-height:32rem; overflow:auto; padding:.2rem .1rem .4rem; }
+.tree-row { display:flex; gap:.18rem; min-width:0; }
+.tree-row button { padding:.25rem .4rem; min-height:2.55rem; }
+.tree-entry { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tree-toggle { flex:none; width:2.2rem; text-align:center; }
+#filename,#status { overflow-wrap:anywhere; min-width:0; }
+.editor-bar { flex-wrap:wrap; padding:.35rem .8rem; }
+@media(max-width:42rem) {
+  .workbench { grid-template-columns:minmax(0,1fr); grid-template-areas:"files" "edit" "output"; }
+  aside { border-left:0; }
+  #tree { max-height:13rem; }
+}

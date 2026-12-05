@@ -1,0 +1,224 @@
+package main
+
+import (
+	"archive/zip"
+	"bytes"
+	"encoding/base64"
+	"fmt"
+	"io"
+	"os"
+	"path"
+	"sort"
+	"strings"
+	"unicode/utf8"
+)
+
+const workspace_bytes = 2 << 20
+const workspace_entries = 512
+const archive_bytes = 3 << 20
+
+// Keys are rooted workspace paths without the leading slash.
+// A nil entry is a directory; a non-nil entry is a file.
+type workspace map[string]*[]byte
+
+func good_name(name string) bool {
+	if name == "" || name == "." || name == ".." || len(name) > 128 ||
+		!utf8.ValidString(name) || strings.TrimSpace(name) != name ||
+		strings.HasSuffix(name, ".") {
+		return false
+	}
+	for _, c := range name {
+		if c < 32 || c == 127 || strings.ContainsRune(`\/:*?"<>|`, c) {
+			return false
+		}
+	}
+	return true
+}
+
+// Refuse absolute archive paths, backslashes and traversal.
+func good_path(filename string) bool {
+	parts := strings.Split(filename, "/")
+	if len(filename) > 512 || len(parts) > 32 {
+		return false
+	}
+	for _, part := range parts {
+		if !good_name(part) {
+			return false
+		}
+	}
+	return true
+}
+
+func (fs workspace) parents(filename string) error {
+	for folder := path.Dir(filename); folder != "."; folder = path.Dir(folder) {
+		if entry, exists := fs[folder]; exists && entry != nil {
+			return fmt.Errorf("a file is in the way: %s", folder)
+		}
+		fs[folder] = nil
+	}
+	return nil
+}
+
+func (fs workspace) validate() error {
+	if len(fs) > workspace_entries {
+		return fmt.Errorf("workspace exceeds %d files and folders", workspace_entries)
+	}
+	size := 0
+	for filename, data := range fs {
+		if !good_path(filename) {
+			return fmt.Errorf("invalid workspace path: %q", filename)
+		}
+		for folder := path.Dir(filename); folder != "."; folder = path.Dir(folder) {
+			if entry, exists := fs[folder]; !exists || entry != nil {
+				return fmt.Errorf("missing folder: %s", folder)
+			}
+		}
+		if data != nil {
+			size += len(*data)
+		}
+	}
+	if size > workspace_bytes {
+		return fmt.Errorf("workspace exceeds 2 MiB of file contents")
+	}
+	return nil
+}
+
+// A workspace ZIP contains its entries at the archive root.
+func pack_workspace(fs workspace) ([]byte, error) {
+    var buffer bytes.Buffer
+    writer := zip.NewWriter(&buffer)
+    names := make([]string, 0, len(fs))
+    for name := range fs {
+        names = append(names, name)
+    }
+    sort.Strings(names)
+    for _, name := range names {
+        contents := fs[name]
+        target := name
+        if contents == nil {
+            target += "/"
+        }
+        entry, err := writer.Create(target)
+        if err != nil {
+            return nil, err
+        }
+        if contents != nil {
+            if _, err := entry.Write(*contents); err != nil {
+                return nil, err
+            }
+        }
+    }
+    if err := writer.Close(); err != nil {
+        return nil, err
+    }
+    return buffer.Bytes(), nil
+}
+
+// Validate and fully read each entry before returning any data.
+func unpack_workspace(data []byte) (workspace, error) {
+	if len(data) > archive_bytes {
+		return nil, fmt.Errorf("ZIP exceeds 3 MiB")
+	}
+	archive, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
+	if err != nil {
+		return nil, err
+	}
+	if len(archive.File) > workspace_entries {
+		return nil, fmt.Errorf("ZIP has too many entries")
+	}
+	fs := workspace{}
+	seen := map[string]bool{}
+	remaining := workspace_bytes
+    for _, entry := range archive.File {
+        filename := entry.Name
+        is_folder := strings.HasSuffix(filename, "/")
+		filename = strings.TrimSuffix(filename, "/")
+		if !good_path(filename) || seen[filename] {
+			return nil, fmt.Errorf("invalid or duplicate ZIP path: %q", entry.Name)
+		}
+		seen[filename] = true
+		if (is_folder && entry.Mode().Type() != os.ModeDir) ||
+			(!is_folder && !entry.Mode().IsRegular()) {
+			return nil, fmt.Errorf("ZIP entry is not a regular file or directory: %s", filename)
+		}
+		if _, exists := fs[filename]; exists && !is_folder {
+			return nil, fmt.Errorf("ZIP path is both file and folder: %s", filename)
+		}
+		if err := fs.parents(filename); err != nil {
+			return nil, err
+		}
+		if is_folder {
+			fs[filename] = nil
+			continue
+		}
+		if entry.UncompressedSize64 > uint64(remaining) {
+			return nil, fmt.Errorf("ZIP expands beyond 2 MiB")
+		}
+		reader, err := entry.Open()
+		if err != nil {
+			return nil, err
+		}
+		contents, err := io.ReadAll(io.LimitReader(reader, int64(remaining)+1))
+		reader.Close()
+		if err != nil {
+			return nil, err
+		}
+		remaining -= len(contents)
+		if remaining < 0 {
+			return nil, fmt.Errorf("ZIP expands beyond 2 MiB")
+		}
+		fs[filename] = &contents
+	}
+	return fs, fs.validate()
+}
+
+// A run gets its own workspace snapshot, never the host disk.
+var run_files workspace
+
+func browser_resolve(source, filename string) (string, error) {
+	if filename == "" || strings.Contains(filename, "\\") {
+		return "", fmt.Errorf("invalid workspace path: %q", filename)
+	}
+	var parts []string
+	if !strings.HasPrefix(filename, "/") {
+		if dir := path.Dir(strings.TrimPrefix(source, "/")); dir != "." {
+			parts = strings.Split(dir, "/")
+		}
+	}
+	for _, part := range strings.Split(filename, "/") {
+		switch part {
+		case "", ".":
+		case "..":
+			if len(parts) == 0 {
+				return "", fmt.Errorf("path leaves the workspace: %s", filename)
+			}
+			parts = parts[:len(parts)-1]
+		default:
+			if !good_name(part) {
+				return "", fmt.Errorf("invalid workspace name: %q", part)
+			}
+			parts = append(parts, part)
+		}
+	}
+	result := strings.Join(parts, "/")
+	if !good_path(result) {
+		return "", fmt.Errorf("not a workspace file path: %q", filename)
+	}
+	return "/" + result, nil
+}
+
+func browser_read(filename string) ([]byte, error) {
+	if file := run_files[strings.TrimPrefix(filename, "/")]; file != nil {
+		return *file, nil
+	}
+	return nil, fmt.Errorf("workspace file %s: %w", filename, os.ErrNotExist)
+}
+
+func browser_write(filename string, _ []byte) error {
+    return fmt.Errorf("browser runs cannot write workspace files: %s", filename)
+}
+
+func decode_file(value string) (*[]byte, error) {
+	data, err := base64.StdEncoding.DecodeString(value)
+	return &data, err
+}

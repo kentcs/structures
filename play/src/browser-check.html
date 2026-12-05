@@ -1,0 +1,121 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body {margin:0} iframe {width:100%; height:95vh; border:0;}</style>
+<script>
+localStorage.clear();
+localStorage.setItem("try-trinket:seeds.t", "print(76);");
+const wait = (fn, label) => new Promise((resolve, reject) => {
+  const end = performance.now() + 12000;
+  function poll() {
+    try {
+      if (fn()) return resolve();
+      if (performance.now() > end) return reject(Error(label));
+      setTimeout(poll, 30);
+    } catch (err) { reject(err); }
+  }
+  poll();
+});
+const results = [];
+const check = (yes, text) => {
+  if (!yes) throw Error(text);
+  results.push(text);
+};
+async function main() {
+  const frame = document.createElement("iframe");
+  frame.src = "/index.html";
+  const started = new Promise(resolve => frame.onload = resolve);
+  document.body.append(frame);
+  await started;
+  const doc = () => frame.contentDocument;
+  const win = () => frame.contentWindow;
+  const el = name => doc().getElementById(name);
+  const text = id => el(id).textContent;
+  const edit = value => {
+    el("editor").value = value;
+    el("editor").dispatchEvent(new (win().Event)("input",{bubbles:true}));
+  };
+  const contains = name => Array.from(el("tree").querySelectorAll("button")).some(b => b.title === name);
+  const select = name => Array.from(el("tree").querySelectorAll("button")).find(b => b.title === name).click();
+  const add = (name, id = "new-file") => {
+    win().prompt = () => name;
+    el(id).click();
+    check(contains(name), "created " + name);
+  };
+  const upload = (filename, bytes) => {
+    const data = new (win().DataTransfer)();
+    data.items.add(new (win().File)([bytes], filename, {type:"application/zip"}));
+    el("zip").files = data.files;
+    el("zip").dispatchEvent(new (win().Event)("change"));
+  };
+  const refresh = () => new Promise(resolve => {
+    frame.onload = resolve;
+    win().location.reload();
+  });
+  const run = async expected => {
+    el("run").click();
+    await wait(() => text("status") !== "Running " + text("filename"), "run timeout");
+    check(text("status") === "Finished" && text("output").trim() === expected,
+          "run " + expected + " (got " + text("status") + " " + text("output").trim() + ")");
+  };
+
+  check(el("editor").value === "print(76);", "migrated previous browser draft");
+  check(doc().documentElement.scrollWidth <= win().innerWidth, "no horizontal overflow");
+  check(el("files").open === (win().innerWidth > 672), "responsive Files control");
+  await run("76");
+
+  add("lib/helper.t");
+  edit('read = native("io.readJSON", ["path"]);\nfunction answer() { return read("../data/pots.json").count };');
+  add("data/pots.json");
+  edit('{"count":37}');
+  add("results/empty", "new-folder");
+  add("lesson.t");
+  edit('helper = import("lib/helper.t");\nprint(helper.answer());\nprint(math.abs(-3));');
+  await run("37\n3");
+  await wait(() => text("saved") === "Saved in this browser", "save timeout");
+  await refresh();
+  check(contains("results/empty") && el("editor").value.includes("helper.answer"), "reload preserved paths, selection and edits");
+
+  let download;
+  const click = win().HTMLAnchorElement.prototype.click;
+  win().HTMLAnchorElement.prototype.click = function () {
+    if (this.download) download = this.href;
+    else click.call(this);
+  };
+  el("export").click();
+  await wait(() => Boolean(download), "ZIP download timeout");
+  const blob = await (await fetch(download)).blob();
+  check(blob.size > 0 && !el("zip-download").hidden, "export produced a downloadable ZIP");
+  add("stale.t");
+
+  upload("broken.zip", new Uint8Array([1,2,3]));
+  await wait(() => text("workspace-message").includes("Restore failed"), "invalid restore timeout");
+  check(contains("stale.t") && contains("lesson.t"), "bad ZIP left workspace alone");
+
+  win().confirm = () => false;
+  upload("lesson.zip", blob);
+  await wait(() => text("workspace-message").includes("Restore canceled"), "cancel timeout");
+  check(contains("stale.t"), "canceled restore left workspace alone");
+
+  win().confirm = () => true;
+  select("lesson.t");
+  el("remove").click();
+  check(!contains("lesson.t"), "removed an open file");
+  select("data");
+  el("remove").click();
+  check(!contains("data/pots.json") && !contains("data"), "removed a folder and its contents");
+
+  upload("lesson.zip", blob);
+  await wait(() => text("workspace-message").startsWith("Restored"), "restore timeout");
+  check(!contains("stale.t") && contains("lesson.t") && contains("data/pots.json") &&
+        contains("results/empty"), "ZIP replaced rather than merged the workspace");
+  select("lesson.t");
+  await run("37\n3");
+  await refresh();
+  check(!contains("stale.t") && contains("lesson.t"), "replacement persisted after reload");
+}
+addEventListener("DOMContentLoaded", async () => {
+  let error;
+  try { await main(); } catch (e) { error = String(e); }
+  await fetch("/__test_result", {method:"POST", body:JSON.stringify({results,error})});
+});
+</script>

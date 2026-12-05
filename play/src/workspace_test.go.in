@@ -1,0 +1,86 @@
+package main
+
+import (
+    "archive/zip"
+    "bytes"
+    "os"
+    "reflect"
+    "testing"
+)
+
+func zip_fixture(t *testing.T, entries ...zip.FileHeader) []byte {
+    t.Helper()
+    var buffer bytes.Buffer
+    writer := zip.NewWriter(&buffer)
+    for _, header := range entries {
+        f, err := writer.CreateHeader(&header)
+        if err != nil { t.Fatal(err) }
+        if !header.FileInfo().IsDir() {
+            if _, err := f.Write([]byte("content")); err != nil { t.Fatal(err) }
+        }
+    }
+    if err := writer.Close(); err != nil { t.Fatal(err) }
+    return buffer.Bytes()
+}
+
+func TestWorkspaceZIPRoundTrip(t *testing.T) {
+    text := []byte("print(\"Niño\");\n")
+    binary := []byte{0, 255, 4, 13}
+    empty := []byte{}
+    original := workspace{
+        "lesson": nil,
+        "lesson/main.t": &text,
+        "lesson/data": nil,
+        "lesson/data/bytes.bin": &binary,
+        "lesson/output": nil,
+        "empty.txt": &empty,
+    }
+    for _, model := range []workspace{original, {}} {
+        data, err := pack_workspace(model)
+        if err != nil { t.Fatal(err) }
+        decoded, err := unpack_workspace(data)
+        if err != nil { t.Fatal(err) }
+        if !reflect.DeepEqual(model, decoded) {
+            t.Fatalf("workspace changed: %#v", decoded)
+        }
+    }
+}
+
+func TestWorkspaceZIPRejectsInvalidEntries(t *testing.T) {
+    symlink := zip.FileHeader{Name:"link"}
+    symlink.SetMode(os.ModeSymlink | 0777)
+    cases := []struct { label string; entries []zip.FileHeader }{
+        {"absolute", []zip.FileHeader{{Name:"/outside"}}},
+        {"parent", []zip.FileHeader{{Name:"out/../outside"}}},
+        {"duplicate", []zip.FileHeader{{Name:"main.t"}, {Name:"main.t"}}},
+        {"file-folder", []zip.FileHeader{{Name:"data/item"}, {Name:"data"}}},
+        {"symlink", []zip.FileHeader{symlink}},
+    }
+    for _, tc := range cases {
+        t.Run(tc.label, func(t *testing.T) {
+            if entries, err := unpack_workspace(zip_fixture(t, tc.entries...)); err == nil || entries != nil {
+                t.Fatalf("invalid import returned workspace: %#v, %v", entries, err)
+            }
+        })
+    }
+    if entries, err := unpack_workspace([]byte("not a ZIP")); err == nil || entries != nil {
+        t.Fatal("bad ZIP should not produce any files")
+    }
+}
+
+func TestBrowserPaths(t *testing.T) {
+    for _, item := range []struct{ source, name, want string } {
+        {"/lesson/main.t", "lib/seeds.t", "/lesson/lib/seeds.t"},
+        {"/lesson/lib/seeds.t", "../data/pots.json", "/lesson/data/pots.json"},
+        {"/lesson/lib/seeds.t", "/starter.t", "/starter.t"},
+    } {
+        got, err := browser_resolve(item.source,item.name)
+        if got != item.want || err != nil { t.Fatalf("resolve: %s, %v",got,err) }
+    }
+    if _, err := browser_resolve("/lesson/main.t", "../../outside"); err == nil {
+        t.Fatal("escaped workspace root")
+    }
+    if err := browser_write("/lesson/new.t", []byte{}); err == nil {
+        t.Fatal("browser write should be denied")
+    }
+}
