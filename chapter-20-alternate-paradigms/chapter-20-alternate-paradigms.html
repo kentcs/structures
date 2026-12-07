@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structures | Chapter 20: Alternate Paradigms</title>
+<link rel="stylesheet" href="slide-assets/reveal.css">
+<style>
+:root {
+  --paper:#f6f2e9; --ink:#172d31; --teal:#1d5a58;
+  --wash:#e4eddf; --edge:#b5c9b8; --muted:#45605e;
+}
+.reveal-viewport { background:var(--paper); }
+.reveal { color:var(--ink); font:30px/1.32 system-ui,sans-serif; }
+.reveal .slides { text-align:left; }
+.reveal .slides section { padding:10px 42px 32px; box-sizing:border-box; }
+.reveal h1,.reveal h2,.reveal h3 { font-family:"Cormorant Garamond",Georgia,serif; line-height:1.09; font-weight:700; margin:0 0 24px; }
+.reveal h1 { font-size:78px; max-width:1000px; }
+.reveal h2 { font-size:63px; }
+.reveal h3 { font-size:39px; margin-bottom:10px; }
+.reveal p { margin:0 0 13px; }
+.reveal .kicker { font-size:18px; font-weight:700; color:var(--teal); letter-spacing:.13em; text-transform:uppercase; margin:0 0 16px; }
+.reveal .hero { font:700 72px/1.15 ui-monospace,monospace; color:var(--teal); margin:30px 0; }
+.reveal .lead { font-size:38px; }
+.reveal .small { font-size:22px; color:var(--muted); margin-top:25px; }
+.reveal .steps,.reveal .twocol { display:grid; gap:19px; margin:23px 0; }
+.reveal .steps { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.reveal .twocol { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.reveal .steps > div,.reveal .twocol > div { border-top:5px solid var(--teal); padding:15px 19px; background:var(--wash); }
+.reveal .steps b,.reveal .steps span { display:block; }
+.reveal .steps b { color:var(--teal); font-size:31px; margin-bottom:8px; }
+.reveal .steps span { font-size:25px; }
+.reveal .twocol p { font-size:27px; }
+.reveal .prompt { font:700 30px/1.3 system-ui,sans-serif; color:var(--teal); border-left:5px solid var(--teal); padding:6px 14px; margin-top:25px; }
+.reveal pre { box-sizing:border-box; width:100%; margin:14px 0; padding:14px 18px; background:#e7ebe4; border:1px solid var(--edge); line-height:1.16; box-shadow:none; }
+.reveal code { font:0.94em ui-monospace,monospace; }
+.reveal pre code { font-size:26px; max-height:none; white-space:pre; }
+.reveal .slide-number { background:var(--teal); color:white; }
+</style>
+</head>
+<body>
+<main class="reveal"><div class="slides">
+<section id="start">
+<p class="kicker">01 / Chapter 20: Alternate Paradigms</p>
+<h2>Can we give up assignment and loops?</h2>
+<p class="lead">Keep the Chapter 19 example: sort a list without losing duplicates.</p><p class="prompt">What changes when the language takes away our usual tools?</p>
+</section>
+<section id="trinket">
+<p class="kicker">02 / Trivial in Trinket</p>
+<h2>Start with the sort we know</h2>
+<pre><code>[3,1,3,2,0]   pivot: 3
+lower [1,2,0]   equal [3,3]   upper []</code></pre><p class="prompt">Where does the second 3 go?</p>
+</section>
+<section id="javascript">
+<p class="kicker">03 / JavaScript</p>
+<h2>Keep the recursion. Replace the traversal.</h2>
+<pre><code>const pivot = items[0];
+const lower = items.filter(value =&gt; value &lt; pivot);
+return [...sort(lower), ...equal, ...sort(upper)];</code></pre><p class="prompt">Which work moved into <code>filter</code>?</p>
+</section>
+<section id="codespaces-haskell">
+<p class="kicker">04 / Haskell setup</p>
+<h2>Install Haskell in a Codespace</h2>
+<p>Open the terminal in your Ubuntu Codespace.</p>
+<pre><code>sudo apt-get update
+sudo apt-get install -y ghc
+ghci -e '2 + 3'</code></pre>
+<p class="prompt">If the last line prints <code>5</code>, GHCi is ready.</p>
+<p class="small">Not sure what image you have? Run <code>cat /etc/os-release</code>.</p>
+</section>
+<section id="haskell-match">
+<p class="kicker">05 / Haskell</p>
+<h2>What takes the place of the loop?</h2>
+<p>Haskell is new. The functional quicksort from Trivial isn’t.</p>
+<pre><code>keepBelow :: Integer -&gt; [Integer] -&gt; [Integer]
+keepBelow _ [] = []
+keepBelow limit (first : rest)
+    | first &lt; limit = first : keepBelow limit rest
+    | otherwise     = keepBelow limit rest</code></pre><p><code>::</code> says what goes in and what comes out.</p><p class="prompt">Why does <code>keepBelow 3 []</code> return <code>[]</code> without using the 3?</p>
+</section>
+<section id="haskell-lower">
+<p class="kicker">06 / Haskell</p>
+<h2>Map lower to Haskell</h2>
+<p>Input: <code>[3,1,3,2,0]</code>. Pivot: <code>3</code>.</p><div class="twocol"><div><h3>Trivial</h3><pre><code>lower(items, pivot)</code></pre></div><div><h3>Haskell</h3><pre><code>lower items pivot</code></pre></div></div><p class="prompt">Same list: <code>[1,2,0]</code></p><p class="small">From the chapter folder: <code>ghci code/Quicksort.hs</code><br>At the GHCi prompt: <code>let items = [3,1,3,2,0]; pivot = 3</code></p><p class="small">Helper: <code>lower items pivot = filter (&lt; pivot) items</code></p>
+</section>
+<section id="haskell-upper">
+<p class="kicker">07 / Haskell</p>
+<h2>Map upper to Haskell</h2>
+<p>Input: <code>[3,1,3,2,0]</code>. Pivot: <code>3</code>.</p><div class="twocol"><div><h3>Trivial</h3><pre><code>upper(items, pivot)</code></pre></div><div><h3>Haskell</h3><pre><code>upper items pivot</code></pre></div></div><p class="prompt">Same list: <code>[]</code></p><p class="small">Helper: <code>upper items pivot = filter (&gt; pivot) items</code></p>
+</section>
+<section id="haskell-equal">
+<p class="kicker">08 / Haskell</p>
+<h2>Map equal to Haskell</h2>
+<p>Input: <code>[3,1,3,2,0]</code>. Pivot: <code>3</code>.</p><div class="twocol"><div><h3>Trivial</h3><pre><code>equal(items, pivot)</code></pre></div><div><h3>Haskell</h3><pre><code>equal items pivot</code></pre></div></div><p class="prompt">Same list: <code>[3,3]</code></p><p class="small">Helper: <code>equal items pivot = filter (== pivot) items</code></p>
+</section>
+<section id="haskell-demo">
+<p class="kicker">09 / Haskell</p>
+<h2>Join the same three lists</h2><p class="small">Trivial: <code>sort(lower(s,n)) + equal(s,n) + sort(upper(s,n))</code></p>
+<pre><code>quicksort :: [Integer] -&gt; [Integer]
+quicksort [] = []
+quicksort items@(pivot : _) =
+    quicksort (lower items pivot)
+        ++ equal items pivot
+        ++ quicksort (upper items pivot)</code></pre><p class="small">In GHCi: <code>:quit</code>. Then in the shell: <code>runghc code/Quicksort.hs</code>.</p>
+</section>
+<section id="codespaces-prolog">
+<p class="kicker">10 / Prolog setup</p>
+<h2>Install GNU Prolog in a Codespace</h2>
+<p>In the Ubuntu Codespace terminal:</p>
+<pre><code>sudo apt-get update
+sudo apt-get install -y gprolog
+gprolog</code></pre>
+<p>At the Prolog prompt, type <code>X is 2 + 3.</code> Look for <code>X = 5</code>.</p>
+<p class="small">Keep the period. Type <code>halt.</code> to return to the shell.</p>
+</section>
+<section id="prolog-facts">
+<p class="kicker">11 / Prolog</p>
+<h2>Start with facts</h2>
+<pre><code>parent(helen, frank).
+parent(frank, alice).
+parent(frank, bob).</code></pre><p>From the chapter folder: <code>gprolog --consult-file code/parent-facts.pl</code></p><p>At the Prolog prompt: <code>parent(frank, Child).</code></p><p class="prompt">Type <code>;</code> for another answer. At an open choice prompt, press Return to move on.</p>
+</section>
+<section id="prolog-rule">
+<p class="kicker">12 / Prolog</p>
+<h2>A rule gives us a new answer</h2>
+<pre><code>grandparent(Older, Younger) :-
+    parent(Older, Middle),
+    parent(Middle, Younger).</code></pre><p>Load the rule: <code>consult('code/grandparent-rule.pl').</code></p><p>Query: <code>grandparent(helen, alice).</code></p><p class="prompt">What did we store? What did Prolog infer?</p>
+</section>
+<section id="prolog-matching">
+<p class="kicker">13 / Prolog</p>
+<h2>Match the head and tail</h2>
+<p>At the prompt: <code>[Head|Tail] = [3,1,3,2,0].</code></p>
+<p>In the file <code>code/lists.pl</code>:</p><pre><code>join([], Right, Right).
+join([Head|Tail], Right, [Head|Rest]) :-
+    join(Tail, Right, Rest).</code></pre>
+<p>Load <code>consult('code/lists.pl').</code> and query <code>join([1,2], [3], Result).</code></p>
+</section>
+<section id="prolog-lower">
+<p class="kicker">14 / Prolog</p>
+<h2>Map lower to Prolog</h2>
+<p>Load <code>consult('code/quicksort.pl').</code> first.</p><p>Input: <code>[3,1,3,2,0]</code>. Pivot: <code>3</code>.</p><div class="twocol"><div><h3>Trivial</h3><pre><code>lower(items, pivot)</code></pre></div><div><h3>Prolog</h3><pre><code>lower([3,1,3,2,0], 3, Result).</code></pre></div></div><p class="prompt">Same list: <code>[1,2,0]</code></p>
+</section>
+<section id="prolog-upper">
+<p class="kicker">15 / Prolog</p>
+<h2>Map upper to Prolog</h2>
+<p>Input: <code>[3,1,3,2,0]</code>. Pivot: <code>3</code>.</p><div class="twocol"><div><h3>Trivial</h3><pre><code>upper(items, pivot)</code></pre></div><div><h3>Prolog</h3><pre><code>upper([3,1,3,2,0], 3, Result).</code></pre></div></div><p class="prompt">Same list: <code>[]</code></p>
+</section>
+<section id="prolog-equal">
+<p class="kicker">16 / Prolog</p>
+<h2>Map equal to Prolog</h2>
+<p>Input: <code>[3,1,3,2,0]</code>. Pivot: <code>3</code>.</p><div class="twocol"><div><h3>Trivial</h3><pre><code>equal(items, pivot)</code></pre></div><div><h3>Prolog</h3><pre><code>equal([3,1,3,2,0], 3, Result).</code></pre></div></div><p class="prompt">Same list: <code>[3,3]</code></p>
+</section>
+<section id="prolog-sort">
+<p class="kicker">17 / Prolog</p>
+<h2>Sort the lower and upper lists</h2><p class="small">Trivial: <code>sort(lower(s,n)) + equal(s,n) + sort(upper(s,n))</code></p>
+<pre><code>quicksort([], []).
+quicksort(Items, Sorted) :-
+    Items = [Pivot|_],
+    lower(Items, Pivot, Lower),
+    equal(Items, Pivot, Equal),
+    upper(Items, Pivot, Upper),
+    quicksort(Lower, SortedLower),
+    quicksort(Upper, SortedUpper),
+    append(SortedLower, Equal, Left),
+    append(Left, SortedUpper, Sorted).</code></pre><p class="prompt">Why don’t we add the pivot at the join?</p>
+</section>
+<section id="prolog-quicksort">
+<p class="kicker">18 / Prolog</p>
+<h2>Ask for the result. Then check it.</h2>
+<p>At the Prolog prompt, load the file first:</p><pre><code>consult(&#x27;code/quicksort.pl&#x27;).
+quicksort([3,1,3,2,0], Sorted).
+quicksort([3,1,3,2,0], [0,1,2,3]).</code></pre><p class="prompt">Why does the last query fail?</p>
+</section>
+</div></main>
+<script src="slide-assets/reveal.js"></script>
+<script>Reveal.initialize({width:1280,height:720,margin:0.06,center:true,hash:true,slideNumber:'c/t',transition:'none'});</script>
+</body>
+</html>
