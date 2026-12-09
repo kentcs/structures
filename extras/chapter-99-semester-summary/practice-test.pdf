@@ -1,0 +1,205 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 3 /Kids [6 0 R 8 0 R 10 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 5124 >>
+stream
+.10 .15 .16 rg BT /F2 24 Tf 1 0 0 1 54.00 729.00 Tm (Structures: Semester Practice Test) Tj ET
+.10 .15 .16 rg BT /F1 10 Tf 1 0 0 1 54.00 705.00 Tm (Fall 2026) Tj ET
+.20 .38 .39 RG 54 694 m 558 694 l S
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 672.00 Tm (Answer each question in two short paragraphs. In the first, make a prediction, give an ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 656.00 Tm (example, or state a choice. In the second, explain why, using the rule, code, or example we ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 640.00 Tm (worked on in class. Use Chapter 99 and your class notes. Trace by hand; no code needs ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 624.00 Tm (to run.) Tj ET
+.12 .34 .34 rg BT /F2 14 Tf 1 0 0 1 54.00 594.00 Tm (What is a language?) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 569.00 Tm (1.   The first version of Trinket was a little arithmetic parser. If our goal had only been ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 553.00 Tm (to get ) Tj ET
+.10 .15 .16 rg BT /F3 11.5 Tf 1 0 0 1 118.98 553.00 Tm (2 + 3 * 4) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 181.08 553.00 Tm ( right, we could have used somebody else's calculator. Pick one ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 537.00 Tm (later feature we built and explain what we learned by adding it ourselves. Point to a ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 521.00 Tm (behavior the calculator would not have helped us explain.) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 494.00 Tm (2.   Imagine two traffic-light controllers display exactly the same signals, but one uses a ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 478.00 Tm (timer and the other uses a table of transitions. In class we also had Python and Go ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 462.00 Tm (implementations of Trinket. Pick a Trinket behavior from the recap. Say what must ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 446.00 Tm (agree between the two implementations and name an internal detail that can differ ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 430.00 Tm (without changing that behavior.) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 403.00 Tm (3.   Suppose we keep the same arithmetic vocabulary and still accept ) Tj ET
+.10 .15 .16 rg BT /F3 11.5 Tf 1 0 0 1 445.82 403.00 Tm (2 + 3 * 4) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 507.92 403.00 Tm (, but ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 387.00 Tm (make every operator group from left to right unless there are parentheses. Explain ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 371.00 Tm (what changes in the result and in the tree. Give a second expression that would help ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 355.00 Tm (distinguish the two rules, and predict both results.) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 328.00 Tm (4.   Someone proposes adding ) Tj ET
+.10 .15 .16 rg BT /F3 11.5 Tf 1 0 0 1 225.02 328.00 Tm (**) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 238.82 328.00 Tm ( for exponentiation. Show what the current tokenizer ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 312.00 Tm (might do with ) Tj ET
+.10 .15 .16 rg BT /F3 11.5 Tf 1 0 0 1 154.52 312.00 Tm (2 ** 3) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 195.92 312.00 Tm (, then say what you would change so the intended operator ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 296.00 Tm (reaches the parser. Give one example that would tell you whether multiplication still ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 280.00 Tm (works as before.) Tj ET
+.12 .34 .34 rg BT /F2 14 Tf 1 0 0 1 54.00 253.00 Tm (Read and run a program) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 228.00 Tm (5.   Classify ) Tj ET
+.10 .15 .16 rg BT /F3 11.5 Tf 1 0 0 1 130.14 228.00 Tm (2 + * 4) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 178.44 228.00 Tm ( and ) Tj ET
+.10 .15 .16 rg BT /F3 11.5 Tf 1 0 0 1 204.31 228.00 Tm (2 / \(3 - 3\)) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 280.21 228.00 Tm ( using the stages we worked on. Say the earliest ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 212.00 Tm (stage that should reject or fail on each and why. For one of them, explain what ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 196.00 Tm (information an error message from that stage can report.) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 169.00 Tm (6.   Our grammar gives a term the job of grouping multiplications. Suppose a teammate ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 153.00 Tm (moves multiplication into the same rule as addition and has that rule build left to ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 137.00 Tm (right. Pick an expression that would still work and another that would stop working ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 121.00 Tm (as intended. Explain why a test set containing only one operator at a time could miss ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 105.00 Tm (the change.) Tj ET
+.35 .39 .40 rg BT /F1 9 Tf 1 0 0 1 54 38 Tm (Page 1 of 3) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 5583 >>
+stream
+.10 .15 .16 rg BT /F2 17 Tf 1 0 0 1 54.00 729.00 Tm (Structures: Semester Practice Test) Tj ET
+.10 .15 .16 rg BT /F1 10 Tf 1 0 0 1 54.00 705.00 Tm (Fall 2026) Tj ET
+.20 .38 .39 RG 54 694 m 558 694 l S
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 672.00 Tm (7.   Take the tree interpreter from class and imagine replacing it with a translator to ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 656.00 Tm (another language whose truth rules differ. Use ) Tj ET
+.10 .15 .16 rg BT /F3 11.5 Tf 1 0 0 1 351.63 656.00 Tm (false and \(1 / 0 > 0\)) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 496.53 656.00 Tm ( to explain ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 640.00 Tm (one source-language behavior the translation must preserve. Describe a second ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 624.00 Tm (example that would catch a translation that accidentally used the target's rules.) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 597.00 Tm (8.   A timing comparison says the Go implementation is faster, but it includes process ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 581.00 Tm (startup and printing. Pick one ordinary Trinket program from class. Explain how you ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 565.00 Tm (would split the measurements to learn where the improvement came from, and say ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 549.00 Tm (what result or effect both implementations must agree on before the comparison ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 533.00 Tm (means anything.) Tj ET
+.12 .34 .34 rg BT /F2 14 Tf 1 0 0 1 54.00 506.00 Tm (Values, types, and representation) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 481.00 Tm (9.   Suppose our string is a capital A followed by one grinning-face emoji. Compare a loop ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 465.00 Tm (that indexes it as Trinket does with a loop that indexes UTF-8 bytes as Go does. ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 449.00 Tm (Say what each loop visits and which behavior you would choose for a message editor ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 433.00 Tm (that moves a cursor.) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 406.00 Tm (10.   A text file holds an account number larger than some integers our 64-bit ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 390.00 Tm (floating-point representation can store exactly. Another field holds a quantity we ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 374.00 Tm (need to add and compare. Choose how to represent each field in Trinket and explain ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 358.00 Tm (why. Give an example of what can go wrong if you use the same representation for ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 342.00 Tm (both.) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 315.00 Tm (11.   Suppose a class project keeps records with ) Tj ET
+.10 .15 .16 rg BT /F3 11.5 Tf 1 0 0 1 332.31 315.00 Tm (name) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 359.91 315.00 Tm ( and ) Tj ET
+.10 .15 .16 rg BT /F3 11.5 Tf 1 0 0 1 385.79 315.00 Tm (score) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 420.29 315.00 Tm (, and some records can ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 299.00 Tm (acquire a ) Tj ET
+.10 .15 .16 rg BT /F3 11.5 Tf 1 0 0 1 135.20 299.00 Tm (note) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 162.80 299.00 Tm ( while the program runs. Compare our named-field objects with a Go ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 283.00 Tm (struct or map. Say which you would choose for this particular project and what that ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 267.00 Tm (choice lets you check earlier or makes you check later.) Tj ET
+.12 .34 .34 rg BT /F2 14 Tf 1 0 0 1 54.00 240.00 Tm (Names, control, and scope) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 215.00 Tm (12.   A teammate changes Trinket so a condition can treat ) Tj ET
+.10 .15 .16 rg BT /F3 11.5 Tf 1 0 0 1 382.45 215.00 Tm (0) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 389.35 215.00 Tm ( as false. Compare ) Tj ET
+.10 .15 .16 rg BT /F3 11.5 Tf 1 0 0 1 494.69 215.00 Tm (0 and \(1 ) Tj ET
+.10 .15 .16 rg BT /F3 11.5 Tf 1 0 0 1 80.00 199.00 Tm (/ 0 > 0\)) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 135.20 199.00 Tm ( under our rule and under the rule the teammate proposes. Explain why ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 183.00 Tm (accepting ) Tj ET
+.10 .15 .16 rg BT /F3 11.5 Tf 1 0 0 1 138.65 183.00 Tm (0) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 145.55 183.00 Tm ( and deciding to skip the right operand are separate decisions. State ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 167.00 Tm (what the teammate still needs to decide about the result's type.) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 140.00 Tm (13.   Imagine a loop calls a function, and the function executes ) Tj ET
+.10 .15 .16 rg BT /F3 11.5 Tf 1 0 0 1 404.65 140.00 Tm (return) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 446.05 140.00 Tm ( on the first call. ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 124.00 Tm (The implementation then skips the rest of the loop body and terminates the loop. ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 108.00 Tm (Explain where the return should be handled and what should happen when control ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 92.00 Tm (comes back to the loop. Give one small observation that would expose the bug.) Tj ET
+.35 .39 .40 rg BT /F1 9 Tf 1 0 0 1 54 38 Tm (Page 2 of 3) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 5426 >>
+stream
+.10 .15 .16 rg BT /F2 17 Tf 1 0 0 1 54.00 729.00 Tm (Structures: Semester Practice Test) Tj ET
+.10 .15 .16 rg BT /F1 10 Tf 1 0 0 1 54.00 705.00 Tm (Fall 2026) Tj ET
+.20 .38 .39 RG 54 694 m 558 694 l S
+.12 .34 .34 rg BT /F2 14 Tf 1 0 0 1 54.00 672.00 Tm (Functions, modules, and quicksort) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 647.00 Tm (14.   A function refers to a name that was bound where the function was defined. A caller ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 631.00 Tm (happens to have a different binding with the same name. Sketch the two bindings ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 615.00 Tm (using an example from our closure discussion. Explain what Trinket would see and how ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 599.00 Tm (a dynamic lookup rule would change the result.) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 572.00 Tm (15.   We used ) Tj ET
+.10 .15 .16 rg BT /F3 11.5 Tf 1 0 0 1 129.22 572.00 Tm (import\(path\)) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 212.02 572.00 Tm ( to get an object holding a module's bindings. Imagine a ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 556.00 Tm (program decides which of two modules to use after reading a choice from the user. ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 540.00 Tm (Explain how you'd organize that in Trinket and how the design would differ in Go, ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 524.00 Tm (where imports aren't values. State one benefit of each approach for this program.) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 497.00 Tm (16.   You want student programs to get the current time but not read arbitrary files. ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 481.00 Tm (Describe which native operation you would expose through the host registry and ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 465.00 Tm (which you would leave out. Explain why merely naming a Trinket function ) Tj ET
+.10 .15 .16 rg BT /F3 11.5 Tf 1 0 0 1 479.05 465.00 Tm (clock) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 513.55 465.00 Tm ( can't ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 449.00 Tm (by itself give it access to the system clock.) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 422.00 Tm (17.   A sort returns ) Tj ET
+.10 .15 .16 rg BT /F3 11.5 Tf 1 0 0 1 169.47 422.00 Tm ([0, 1, 2, 3]) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 252.27 422.00 Tm ( for ) Tj ET
+.10 .15 .16 rg BT /F3 11.5 Tf 1 0 0 1 278.15 422.00 Tm ([3, 1, 3, 2, 0]) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 381.65 422.00 Tm (. Explain why a check for ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 406.00 Tm (ascending order passes and why that isn't enough. Propose a check that catches ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 390.00 Tm (the fault and give a case on which this particular fault could escape notice.) Tj ET
+.12 .34 .34 rg BT /F2 14 Tf 1 0 0 1 54.00 363.00 Tm (Prolog and design decisions) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 338.00 Tm (18.   A classmate says the query should return June only once because June is one ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 322.00 Tm (person. Compare asking which grandparent Sam has with asking how that claim is ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 306.00 Tm (established. Explain what the ) Tj ET
+.10 .15 .16 rg BT /F3 11.5 Tf 1 0 0 1 247.09 306.00 Tm (Middle) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 288.50 306.00 Tm ( argument lets us see, and describe one ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 290.00 Tm (situation where keeping both proofs is more useful than keeping one name.) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 263.00 Tm (19.   Add the fact that Carol is also a parent of Sam to the family example. Predict what ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 247.00 Tm (new evidence the same Prolog query can return and which old answers remain. Then ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 231.00 Tm (describe how a Python loop or a SQL self-join would have to keep the middle person ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 215.00 Tm (to show the same evidence.) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 188.00 Tm (20.   Suppose we change the recursive quicksort to put items equal to the pivot into its ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 172.00 Tm (lower group instead of a separate equal group, and we partition the whole input as in ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 156.00 Tm (class. Pick a list that exposes the problem. Explain what must get smaller for a ) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 140.00 Tm (recursive call to finish, and show one change that would restore that guarantee.) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 54.00 113.00 Tm (21.   Design a small language with an expression operator and a control structure. Give) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 97.00 Tm (regular expressions for vocabulary and a grammar for syntax. Show a program and) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 81.00 Tm (explain its semantics. Pick a task. For example, read two numbers, print their) Tj ET
+.10 .15 .16 rg BT /F1 11.5 Tf 1 0 0 1 80.00 65.00 Tm (sum, and say "They add up to zero" only if the sum is zero.) Tj ET
+.35 .39 .40 rg BT /F1 9 Tf 1 0 0 1 54 38 Tm (Page 3 of 3) Tj ET
+endstream
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000198 00000 n 
+0000000273 00000 n 
+0000000341 00000 n 
+0000000487 00000 n 
+0000005662 00000 n 
+0000005808 00000 n 
+0000011442 00000 n 
+0000011590 00000 n 
+trailer
+<< /Root 1 0 R /Size 12 >>
+startxref
+17068
+%%EOF

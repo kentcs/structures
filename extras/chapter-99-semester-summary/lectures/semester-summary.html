@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structures | Fall 2026 Semester Summary</title>
+<link rel="stylesheet" href="slide-assets/reveal.css">
+<style>
+:root {
+  --paper:#f6f2e9; --ink:#172d31; --teal:#1d5a58;
+  --wash:#e4eddf; --edge:#b5c9b8; --muted:#45605e;
+}
+.reveal-viewport { background:var(--paper); }
+.reveal { color:var(--ink); font:30px/1.32 system-ui,sans-serif; }
+.reveal .slides { text-align:left; }
+.reveal .slides section { padding:10px 42px 32px; box-sizing:border-box; }
+.reveal h1,.reveal h2,.reveal h3 { font-family:"Cormorant Garamond",Georgia,serif; line-height:1.09; font-weight:700; margin:0 0 24px; }
+.reveal h1 { font-size:78px; max-width:1000px; }
+.reveal h2 { font-size:63px; }
+.reveal h3 { font-size:39px; margin-bottom:10px; }
+.reveal p { margin:0 0 13px; }
+.reveal .kicker { font-size:18px; font-weight:700; color:var(--teal); letter-spacing:.13em; text-transform:uppercase; margin:0 0 16px; }
+.reveal .hero { font:700 72px/1.15 ui-monospace,monospace; color:var(--teal); margin:30px 0; }
+.reveal .lead { font-size:38px; }
+.reveal .small { font-size:22px; color:var(--muted); margin-top:25px; }
+.reveal .steps,.reveal .twocol { display:grid; gap:19px; margin:23px 0; }
+.reveal .steps { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.reveal .twocol { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.reveal .steps > div,.reveal .twocol > div { border-top:5px solid var(--teal); padding:15px 19px; background:var(--wash); }
+.reveal .steps b,.reveal .steps span { display:block; }
+.reveal .steps b { color:var(--teal); font-size:31px; margin-bottom:8px; }
+.reveal .steps span { font-size:25px; }
+.reveal .twocol p { font-size:27px; }
+.reveal .prompt { font:700 30px/1.3 system-ui,sans-serif; color:var(--teal); border-left:5px solid var(--teal); padding:6px 14px; margin-top:25px; }
+.reveal pre { box-sizing:border-box; width:100%; margin:14px 0; padding:14px 18px; background:#e7ebe4; border:1px solid var(--edge); line-height:1.16; box-shadow:none; }
+.reveal code { font:0.94em ui-monospace,monospace; }
+.reveal pre code { font-size:26px; max-height:none; white-space:pre; }
+.reveal .slide-number { background:var(--teal); color:white; }
+.reveal .mermaid-figure { margin:14px 0; }
+.reveal .mermaid-figure svg { display:block; width:100%; max-height:305px; font-family:system-ui,sans-serif; }
+</style>
+</head>
+<body>
+<main class="reveal"><div class="slides">
+<section id="start-trinket">
+<p class="kicker">01 / Introduction</p>
+<h2>Why I built Trinket</h2>
+<p class="lead">I wanted students to try language rules, change them, and see what happened.</p><p>The course I inherited introduced a series of languages. I wanted to get at the problems those languages solved.</p>
+</section>
+<section id="arithmetic-parser">
+<p class="kicker">02 / Introduction</p>
+<h2>It started with one small parser</h2>
+<div class="hero">2 + 3 * 4</div><p>We started with arithmetic. Then we added names, control flow, functions, and closures as we needed them.</p>
+</section>
+<section id="change-one-rule">
+<p class="kicker">03 / Introduction</p>
+<h2>What are we trying to learn?</h2>
+<div class="steps"><div><b>Predict</b><span>Say what the program should do.</span></div><div><b>Change</b><span>Find the rule and change one thing.</span></div><div><b>Check</b><span>Run the same program and compare.</span></div></div><p>We should be able to read the code and see why the result changed.</p>
+</section>
+<section id="traffic-light-language">
+<p class="kicker">04 / What is a language?</p>
+<h2>A traffic light is a little language</h2>
+<div class="steps"><div><b>Vocabulary</b><span>Red, yellow, and green signals.</span></div><div><b>Syntax</b><span>Which displays the rules allow.</span></div><div><b>Semantics</b><span>What each display tells a driver to do.</span></div></div><p class="prompt">Why don't we show steady red and steady green to the same lane?</p>
+</section>
+<section id="valid-and-meaningful">
+<p class="kicker">05 / What is a language?</p>
+<h2>A legal sentence still needs a meaning</h2>
+<div class="twocol"><div><h3>Syntax</h3><p><code>2 + 3 * 4</code> is valid.</p><p><code>2 + * 4</code> is not.</p></div><div><h3>Semantics</h3><p>We multiply before adding, so the valid expression means <code>14</code>.</p></div></div><p class="prompt">Could a different language give the same legal expression a different meaning?</p>
+</section>
+<section id="language-and-implementation">
+<p class="kicker">06 / What is a language?</p>
+<h2>The rules and the machine</h2>
+<p class="lead">The rules tell us which programs are valid and what they do.</p><p>An implementation makes those rules run. Two implementations can agree on the result without running the same instructions.</p>
+</section>
+<section id="slide-1">
+<p class="kicker">07 / Follow an expression</p>
+<h1>What should this program do?</h1>
+<div class="hero">2 + 3 * 4</div><p class="lead">Read it. Explain it. Check it.</p><p class="small">Structures · Fall 2026 · Semester summary</p>
+</section>
+<section id="slide-2">
+<p class="kicker">08 / Language processor</p>
+<h2>Three stages, three jobs</h2>
+<figure class="mermaid-figure" id="diagram-processor-flow"><template data-mermaid="processor-flow">flowchart LR
+    source[&quot;Source text&quot;]
+    tokens[&quot;Tokens&quot;]
+    tree[&quot;Syntax tree&quot;]
+    result[&quot;Result&quot;]
+    source --&gt;|tokenize| tokens
+    tokens --&gt;|parse| tree
+    tree --&gt;|evaluate| result</template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" role="img" aria-label="Source text becomes tokens, then a syntax tree, then a result."><defs><marker id="processor-flow-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#1d5a58"/></marker></defs><path d="M197.5 65 L318.0 65" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#processor-flow-arrow)"/><text x="257.75" y="57.0" text-anchor="middle" font-size="17" fill="#45605e" stroke="#f6f2e9" stroke-width="4" paint-order="stroke">tokenize</text><path d="M429.0 65 L549.5 65" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#processor-flow-arrow)"/><text x="489.25" y="57.0" text-anchor="middle" font-size="17" fill="#45605e" stroke="#f6f2e9" stroke-width="4" paint-order="stroke">parse</text><path d="M697.5 65 L818.0 65" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#processor-flow-arrow)"/><text x="757.75" y="57.0" text-anchor="middle" font-size="17" fill="#45605e" stroke="#f6f2e9" stroke-width="4" paint-order="stroke">evaluate</text><rect x="52.5" y="42" width="145" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="125" y="72" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Source text</text><rect x="321.0" y="42" width="108" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="375" y="72" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Tokens</text><rect x="552.5" y="42" width="145" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="625" y="72" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Syntax tree</text><rect x="821.0" y="42" width="108" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="875" y="72" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Result</text></svg></figure><p class="prompt">Where would you start looking if the result were 20?</p>
+</section>
+<section id="regex-tokenizer">
+<p class="kicker">09 / Language processor</p>
+<h2>The tokenizer recognizes pieces</h2>
+<p>Trinket's Python tokenizer uses regular expressions at the current position.</p><pre><code>r"\d*\.\d+|\d+\.\d*|\d+"    number
+r"\+"                       plus
+r"\*"                       star
+r"\s+"                      whitespace (discard)</code></pre><p>For <code>2 + 3 * 4</code> it emits: <code>number(2), +, number(3), *, number(4)</code>.</p>
+</section>
+<section id="lexer-options">
+<p class="kicker">10 / Design choices</p>
+<h2>How do we recognize tokens?</h2>
+<div class="steps"><div><b>Trinket teaching lexer</b><span>Try a list of regular expressions in order at the current position.</span></div><div><b>Flex</b><span>Generate a scanner from patterns. Prefer the longest match, then the earlier rule on a tie.</span></div><div><b>Go scanner</b><span>Use hand-written code to read the next token, including special cases.</span></div></div><p class="prompt">Which approach makes it easiest to explain why two characters became one token?</p>
+</section>
+<section id="grammar-parser">
+<p class="kicker">11 / Language processor</p>
+<h2>The parser follows a grammar</h2>
+<p>These rules say what the token stream may contain and how to group it.</p><pre><code>expression = term { &quot;+&quot; term }
+term       = factor { &quot;*&quot; factor }
+factor     = NUMBER | &quot;(&quot; expression &quot;)&quot;</code></pre><p>Braces mean zero or more repetitions. This excerpt leaves out the other operators.</p><p class="prompt">Which call reads <code>3 * 4</code> before the addition can finish?</p>
+</section>
+<section id="parser-options">
+<p class="kicker">12 / Design choices</p>
+<h2>How does a parser decide what to group?</h2>
+<div class="steps"><div><b>Trinket</b><span>Recursive-descent functions follow the grammar. A term absorbs multiplication before expression adds.</span></div><div><b>Pratt parser</b><span>Give operators binding powers and use those numbers to decide what to group next.</span></div><div><b>Bison</b><span>Generate a parser from grammar rules; precedence declarations can resolve operator conflicts.</span></div></div><p class="prompt">Where would you look to change the precedence of multiplication?</p>
+</section>
+<section id="slide-3">
+<p class="kicker">13 / Language processor</p>
+<h2>Parentheses change the tree</h2>
+<div class="twocol"><div><h3>2 + 3 * 4</h3><pre><code>     +
+    / \
+   2   *
+      / \
+     3   4</code></pre><p>14</p></div><div><h3>(2 + 3) * 4</h3><pre><code>     *
+    / \
+   +   4
+  / \
+ 2   3</code></pre><p>20</p></div></div>
+</section>
+<section id="direct-execution">
+<p class="kicker">14 / Language processor</p>
+<h2>Run the tree directly</h2>
+<pre><code>syntax tree  →  evaluate children  →  apply operation
+
+2 + (3 * 4)  →  2 + 12             →  14</code></pre><p>Our teaching interpreter walks the tree. For this expression it gets each operand's value and then adds.</p><p class="prompt">Does every operation have to evaluate both children?</p>
+</section>
+<section id="translated-execution">
+<p class="kicker">15 / Language processor</p>
+<h2>Translate first, then run</h2>
+<figure class="mermaid-figure" id="diagram-execution-routes"><template data-mermaid="execution-routes">flowchart LR
+    tree[&quot;Syntax tree&quot;]
+    eval[&quot;Walk the tree&quot;]
+    byte[&quot;Emit bytecode&quot;]
+    native[&quot;Emit machine code&quot;]
+    source[&quot;Emit other source&quot;]
+    vm[&quot;Virtual machine&quot;]
+    cpu[&quot;Processor&quot;]
+    tools[&quot;Target language tools&quot;]
+    tree --&gt; eval
+    tree --&gt; byte
+    tree --&gt; native
+    tree --&gt; source
+    byte --&gt; vm
+    native --&gt; cpu
+    source --&gt; tools</template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 283" role="img" aria-label="The syntax tree can be evaluated directly or translated before execution."><defs><marker id="execution-routes-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#1d5a58"/></marker></defs><path d="M182.5 142 L323.5 34" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#execution-routes-arrow)"/><path d="M182.5 142 L323.5 104" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#execution-routes-arrow)"/><path d="M182.5 142 L301.5 178" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#execution-routes-arrow)"/><path d="M182.5 142 L301.5 248" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#execution-routes-arrow)"/><path d="M493.5 104 L662.5 104" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#execution-routes-arrow)"/><path d="M515.5 178 L695.5 178" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#execution-routes-arrow)"/><path d="M515.5 248 L637.0 248" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#execution-routes-arrow)"/><rect x="37.5" y="119" width="145" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="110" y="149" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Syntax tree</text><rect x="326.5" y="11" width="167" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="410" y="41" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Walk the tree</text><rect x="326.5" y="81" width="167" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="410" y="111" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Emit bytecode</text><rect x="304.5" y="155" width="211" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="410" y="185" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Emit machine code</text><rect x="304.5" y="225" width="211" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="410" y="255" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Emit other source</text><rect x="665.5" y="81" width="189" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="760" y="111" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Virtual machine</text><rect x="698.5" y="155" width="123" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="760" y="185" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Processor</text><rect x="640.0" y="225" width="240" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="760" y="255" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Target language tools</text></svg></figure><p>Each route should preserve what the source program means.</p>
+</section>
+<section id="strings-options">
+<p class="kicker">16 / Design choices</p>
+<h2>What does a string index count?</h2>
+<div class="steps"><div><b>Trinket</b><span>The Go implementation indexes decoded Unicode code points. A string element is text.</span></div><div><b>Go</b><span>Index a string to get a byte. Use range to step through decoded code points.</span></div><div><b>JavaScript</b><span>Index by UTF-16 code unit. One emoji can take two units.</span></div></div><p class="prompt">For A😀, where does the emoji begin, and what length do we get?</p>
+</section>
+<section id="numbers-options">
+<p class="kicker">17 / Design choices</p>
+<h2>How do we represent numbers?</h2>
+<div class="steps"><div><b>Trinket in Go</b><span>One numeric format: 64-bit binary floating point. Fewer rules for mixing numbers, but some large integers round.</span></div><div><b>Python</b><span>Ordinary integers grow as needed. Float is a separate type.</span></div><div><b>Rust</b><span>Choose widths: u8 for a byte, i64 for a larger integer, f32 or f64 for floats. Conversions between these types are explicit.</span></div></div><p class="prompt">Which would you rather pay for here: more conversion rules or less exactness?</p>
+</section>
+<section id="numeric-design-goals">
+<p class="kicker">18 / Design choices</p>
+<h2>What are we optimizing for?</h2>
+<div class="twocol"><div><h3>Trinket</h3><p>Programmer time. One number type keeps the rules easier to read, implement, and test.</p></div><div><h3>Image processing</h3><p>Memory and throughput. A million samples take 1 MB as bytes or 8 MB as 64-bit floats.</p></div></div>
+<p class="prompt">What would you choose for a teaching language? For a graphics driver?</p>
+</section>
+<section id="typing-options">
+<p class="kicker">19 / Design choices</p>
+<h2>When do we check types?</h2>
+<div class="steps"><div><b>Trinket</b><span>Values have types at runtime. Convert explicitly: number(&quot;2&quot;) + 3.</span></div><div><b>Go</b><span>Check types before running. A variable keeps its type even when declaration syntax omits it.</span></div><div><b>JavaScript</b><span>Check values at runtime; some operators also convert them. &quot;2&quot; + 3 gives &quot;23&quot;.</span></div></div><p class="prompt">Which errors can we find before running, and which choices can the operator make for us?</p>
+</section>
+<section id="objects-options">
+<p class="kicker">20 / Design choices</p>
+<h2>How do we give a value named fields?</h2>
+<div class="steps"><div><b>Trinket</b><span>An object is a collection of named fields. A field can hold a function.</span></div><div><b>Go</b><span>A struct type declares its fields up front. Use a map for a collection of keys chosen at runtime.</span></div><div><b>JavaScript</b><span>Objects have properties of their own and can look up properties through a prototype.</span></div></div><p class="prompt">What does field lookup have to know before it can return a value?</p>
+</section>
+<section id="slide-4">
+<p class="kicker">21 / Remember</p>
+<h2>A binding is not the value</h2>
+<pre><code>a = [1, 2];
+b = a;
+b[0] = 9;
+b = [4];</code></pre><figure class="mermaid-figure" id="diagram-list-aliases"><template data-mermaid="list-aliases">flowchart LR
+    a[&quot;Name a&quot;]
+    b[&quot;Name b&quot;]
+    list[&quot;Shared list: [9, 2]&quot;]
+    a --&gt;|refers to| list
+    b --&gt;|refers to| list</template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 152" role="img" aria-label="After changing the list through b, both a and b see the same list."><defs><marker id="list-aliases-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#1d5a58"/></marker></defs><path d="M304.0 43 L610.5 80" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#list-aliases-arrow)"/><text x="457.25" y="53.5" text-anchor="middle" font-size="17" fill="#45605e" stroke="#f6f2e9" stroke-width="4" paint-order="stroke">refers to</text><path d="M304.0 117 L610.5 80" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#list-aliases-arrow)"/><text x="457.25" y="90.5" text-anchor="middle" font-size="17" fill="#45605e" stroke="#f6f2e9" stroke-width="4" paint-order="stroke">refers to</text><rect x="196.0" y="20" width="108" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="250" y="50" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Name a</text><rect x="196.0" y="94" width="108" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="250" y="124" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Name b</text><rect x="613.5" y="57" width="233" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="730" y="87" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Shared list: [9, 2]</text></svg></figure><p class="prompt">What does <code>a</code> see after each of the last two lines?</p>
+</section>
+<section id="assignment-options">
+<p class="kicker">22 / Design choices</p>
+<h2>Do two names share a value?</h2>
+<div class="steps"><div><b>Trinket</b><span>After b = a for a list, b[0] can change what a[0] sees. Rebinding b does not rebind a.</span></div><div><b>Go</b><span>Assigning an array copies its elements. Assigning a slice can share the underlying array.</span></div><div><b>Rust</b><span>Assigning a Vec moves ownership. Borrow to share access; clone for an independent copy.</span></div></div><p class="prompt">After b = a, which names can still read or change the original elements?</p>
+</section>
+<section id="slide-5">
+<p class="kicker">23 / Decide</p>
+<h2>Parsed does not mean executed</h2>
+<pre><code>false and (1 / 0 &gt; 0)</code></pre><div class="steps"><div><b>and / or</b><span>May skip an operand</span></div><div><b>if</b><span>Selects a block</span></div><div><b>loop</b><span>Returns to a test</span></div></div><p class="prompt">What does the parser still have to accept here?</p>
+</section>
+<section id="engine-example">
+<p class="kicker">24 / Execution engine</p>
+<h2>Where the evaluator stops</h2>
+<p>Python evaluator excerpt. The left operand has already been evaluated.</p><pre><code>if ast[&quot;tag&quot;] == &quot;and&quot; and not left:
+    return False, None
+if ast[&quot;tag&quot;] == &quot;or&quot; and left:
+    return True, None
+right, status = evaluate(ast[&quot;right&quot;], environment)
+if status is not None:
+    return right, status</code></pre><p><code>None</code> means normal completion.</p><p class="prompt">Which line prevents the division in false and (1 / 0 &gt; 0)?</p>
+</section>
+<section id="condition-options">
+<p class="kicker">25 / Design choices</p>
+<h2>What counts as true?</h2>
+<div class="steps"><div><b>Trinket</b><span>A condition needs a Boolean. For and, false on the left skips the right.</span></div><div><b>Python</b><span>Conditions test truthiness. and can return one of its operands.</span></div><div><b>Go</b><span>A condition needs a Boolean. &amp;&amp; short-circuits and produces a Boolean.</span></div></div><p class="prompt">What happens with a zero where we expected true or false?</p>
+</section>
+<section id="slide-6">
+<p class="kicker">26 / Decide</p>
+<h2>A value is not a status</h2>
+<div class="twocol"><div><h3>Value</h3><p>Use 7 in the calculation.</p></div><div><h3>Status</h3><p>Stop and pass an exit request outward.</p></div></div><p class="prompt">Who owns <code>break</code>? <code>return</code>? <code>exit</code>?</p>
+</section>
+<section id="status-options">
+<p class="kicker">27 / Design choices</p>
+<h2>How do we signal failure?</h2>
+<div class="steps"><div><b>Trinket evaluator</b><span>Return a value and an internal status. The construct that owns the status handles it.</span></div><div><b>Go</b><span>A function can return a result and an error. The caller chooses how to check and propagate it.</span></div><div><b>Python</b><span>An exception propagates until a matching handler catches it.</span></div></div><p class="prompt">Who handles the failure, and how does it get there?</p>
+</section>
+<section id="slide-7">
+<p class="kicker">28 / Remember</p>
+<h2>Where was the function defined?</h2>
+<figure class="mermaid-figure" id="diagram-counter-state"><template data-mermaid="counter-state">flowchart LR
+    a[&quot;Counter a&quot;]
+    b[&quot;Counter b&quot;]
+    ac[&quot;Its own count: 2&quot;]
+    bc[&quot;Its own count: 1&quot;]
+    a --&gt;|retains| ac
+    b --&gt;|retains| bc</template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 152" role="img" aria-label="Counter a and counter b retain separate bindings after the calls a, a, and b."><defs><marker id="counter-state-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#1d5a58"/></marker></defs><path d="M266.5 43 L642.0 43" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#counter-state-arrow)"/><text x="454.25" y="35.0" text-anchor="middle" font-size="17" fill="#45605e" stroke="#f6f2e9" stroke-width="4" paint-order="stroke">retains</text><path d="M266.5 117 L642.0 117" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#counter-state-arrow)"/><text x="454.25" y="109.0" text-anchor="middle" font-size="17" fill="#45605e" stroke="#f6f2e9" stroke-width="4" paint-order="stroke">retains</text><rect x="143.5" y="20" width="123" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="205" y="50" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Counter a</text><rect x="143.5" y="94" width="123" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="205" y="124" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Counter b</text><rect x="645.0" y="20" width="200" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="745" y="50" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Its own count: 2</text><rect x="645.0" y="94" width="200" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="745" y="124" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Its own count: 1</text></svg></figure><p class="prompt">Two counters start at 0. What do <code>a()</code>, <code>a()</code>, <code>b()</code> produce?</p>
+</section>
+<section id="counter-example">
+<p class="kicker">29 / Remember</p>
+<h2>Two counters, two bindings</h2>
+<pre><code>function makeCounter() {
+    count = 0;
+    return function() {
+        set count = count + 1;
+        return count;
+    };
+};
+a = makeCounter();
+b = makeCounter();
+print(a());
+print(a());
+print(b());</code></pre><p class="prompt">Predict the three printed values. Which count does each call change?</p>
+</section>
+<section id="scope-options">
+<p class="kicker">30 / Design choices</p>
+<h2>Where should a free name come from?</h2>
+<div class="steps"><div><b>Trinket</b><span>Look from the defining environment. Ordinary assignment is local; set updates an existing binding.</span></div><div><b>Python</b><span>Use lexical scope. Use nonlocal to rebind a name in an enclosing function.</span></div><div><b>Common Lisp</b><span>Ordinary lexical variables follow definition. A declared special variable can follow active dynamic bindings.</span></div></div><p class="prompt">If the caller has a different count, which count does this function use?</p>
+</section>
+<section id="slide-8">
+<p class="kicker">31 / Draw the boundary</p>
+<h2>Inside Trinket, outside Trinket</h2>
+<div class="twocol"><div><h3>Module</h3><p>A Trinket program with its own environment.</p></div><div><h3>Native function</h3><p>A host operation exposed through a registry.</p></div></div><p class="prompt">What can the host let a program do?</p>
+</section>
+<section id="module-options">
+<p class="kicker">32 / Design choices</p>
+<h2>What does an import give us?</h2>
+<div class="steps"><div><b>Trinket</b><span>import(path) returns an object exposing a module&#x27;s bindings.</span></div><div><b>Go</b><span>Import a package and refer to its exported names; an import is not a value expression.</span></div><div><b>JavaScript</b><span>Static imports bind names. Dynamic import() returns a promise for a module namespace.</span></div></div><p class="prompt">Which module decisions can we make at runtime?</p>
+</section>
+<section id="native-options">
+<p class="kicker">33 / Design choices</p>
+<h2>How does a program reach outside?</h2>
+<div class="steps"><div><b>Trinket</b><span>A host registry decides which native functions a program can call.</span></div><div><b>Python</b><span>An installed extension module can expose routines written in native code.</span></div><div><b>WebAssembly</b><span>A module can declare function imports; the host supplies the actual functions.</span></div></div><p class="prompt">Who picks what the program is allowed to call?</p>
+</section>
+<section id="slide-9">
+<p class="kicker">34 / Test</p>
+<h2>Same language, different implementation</h2>
+<div class="steps"><div><b>Python</b><span>Teaching implementation</span></div><div><b>Same tests</b><span>Expected behavior</span></div><div><b>Go</b><span>Compare the cost</span></div></div><p class="prompt">Does the timing include startup? Parsing? Evaluation? Output?</p>
+</section>
+<section id="slide-10">
+<p class="kicker">35 / Functional style</p>
+<h2>Sort the two groups that need it</h2>
+<p class="lead"><code>[3, 1, 3, 2, 0]</code> &nbsp; pivot: <code>3</code></p><figure class="mermaid-figure" id="diagram-quicksort-partition"><template data-mermaid="quicksort-partition">flowchart TB
+    pivot[&quot;Pivot: 3&quot;]
+    lo[&quot;Lower: [1, 2, 0]&quot;]
+    eq[&quot;Equal: [3, 3]&quot;]
+    hi[&quot;Upper: []&quot;]
+    los[&quot;Sort lower&quot;]
+    eqs[&quot;Keep both&quot;]
+    his[&quot;Sort upper&quot;]
+    pivot --&gt; lo
+    pivot --&gt; eq
+    pivot --&gt; hi
+    lo --&gt; los
+    eq --&gt; eqs
+    hi --&gt; his</template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 215" role="img" aria-label="The pivot partitions the list; recurse on lower and upper and keep both equal values."><defs><marker id="quicksort-partition-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#1d5a58"/></marker></defs><path d="M500 57 L175 84" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#quicksort-partition-arrow)"/><path d="M500 57 L500 84" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#quicksort-partition-arrow)"/><path d="M500 57 L825 84" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#quicksort-partition-arrow)"/><path d="M175 133 L175 154" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#quicksort-partition-arrow)"/><path d="M500 133 L500 154" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#quicksort-partition-arrow)"/><path d="M825 133 L825 154" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#quicksort-partition-arrow)"/><rect x="444.0" y="11" width="112" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="500" y="41" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Pivot: 3</text><rect x="75.0" y="87" width="200" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="175" y="117" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Lower: [1, 2, 0]</text><rect x="416.5" y="87" width="167" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="500" y="117" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Equal: [3, 3]</text><rect x="763.5" y="87" width="123" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="825" y="117" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Upper: []</text><rect x="108.0" y="157" width="134" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="175" y="187" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Sort lower</text><rect x="438.5" y="157" width="123" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="500" y="187" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Keep both</text><rect x="758.0" y="157" width="134" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="825" y="187" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Sort upper</text></svg></figure><p class="prompt">Why don't we sort the equal group?</p>
+</section>
+<section id="sort-example">
+<p class="kicker">36 / Functional style</p>
+<h2>Read the recursive call</h2>
+<pre><code>function sort(s) {
+    if (s == []) { return [] };
+    n = head(s);
+    return sort(lower(s, n)) + equal(s, n) + sort(upper(s, n));
+};
+
+print(sort([3, 1, 3, 2, 0]));</code></pre><p class="prompt">Trace lower, equal, and upper. Where do both copies of 3 go?</p>
+</section>
+<section id="sort-options">
+<p class="kicker">37 / Design choices</p>
+<h2>Sort in place or return a new list?</h2>
+<div class="steps"><div><b>Trinket example</b><span>Recur on lower and upper, keep every equal value, and build a new list.</span></div><div><b>Python</b><span>list.sort() changes the list. sorted(...) returns a new list.</span></div><div><b>Haskell</b><span>Data.List.sort returns an ordered list without mutating the input.</span></div></div><p class="prompt">If someone else holds the input list, what do they see after the sort?</p>
+</section>
+<section id="slide-11">
+<p class="kicker">38 / Functional style</p>
+<h2>In order is not enough</h2>
+<div class="twocol"><div><h3>Input</h3><pre><code>[3, 1, 3, 2, 0]</code></pre></div><div><h3>Proposed result</h3><pre><code>[0, 1, 2, 3]</code></pre></div></div><p class="prompt">Which test passes? Which one fails?</p>
+</section>
+<section id="slide-12">
+<p class="kicker">39 / Logic programming</p>
+<h2>Start with the parent facts</h2>
+<p>In this example, <code>parent</code> includes adoptive parents.</p><div class="twocol"><div><pre><code>parent(june, alice).
+parent(june, ben).
+parent(june, carol).
+parent(frank, alice).
+parent(frank, ben).
+parent(frank, carol).
+parent(alice, sam).
+parent(alice, nora).</code></pre></div><div><pre><code>parent(ben, sam).
+parent(ben, max).
+parent(carol, ella).
+parent(carol, leo).
+parent(dana, max).
+parent(dana, ivy).
+parent(ella, zoe).
+parent(leo, owen).</code></pre></div></div><p class="prompt">Can you find two paths from June to Sam?</p>
+</section>
+<section id="slide-13">
+<p class="kicker">40 / Logic programming</p>
+<h2>Ask Prolog to find the middle</h2>
+<pre><code>grandparent_via(Grandparent, Child, Middle) :-
+    parent(Grandparent, Middle),
+    parent(Middle, Child).
+
+?- grandparent_via(june, sam, Middle).</code></pre><p>Both goals have to succeed with the same <code>Middle</code>.</p><p class="prompt">Which facts satisfy the first goal? Which also satisfy the second?</p>
+</section>
+<section id="grandparent-proofs">
+<p class="kicker">41 / Logic programming</p>
+<h2>Two proofs of the same claim</h2>
+<pre><code>Middle = alice ;
+Middle = ben ;
+false.</code></pre><figure class="mermaid-figure" id="diagram-grandparent-paths"><template data-mermaid="grandparent-paths">flowchart LR
+    june[&quot;June&quot;]
+    alice[&quot;Alice&quot;]
+    ben[&quot;Ben&quot;]
+    sam[&quot;Sam&quot;]
+    june --&gt;|parent| alice
+    june --&gt;|parent| ben
+    alice --&gt;|parent| sam
+    ben --&gt;|parent| sam</template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 161" role="img" aria-label="June reaches Sam by two links through Alice, and by two links through Ben."><defs><marker id="grandparent-paths-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#1d5a58"/></marker></defs><path d="M194.0 83 L443.0 40" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#grandparent-paths-arrow)"/><text x="318.5" y="53.5" text-anchor="middle" font-size="17" fill="#45605e" stroke="#f6f2e9" stroke-width="4" paint-order="stroke">parent</text><path d="M194.0 83 L443.0 126" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#grandparent-paths-arrow)"/><text x="318.5" y="96.5" text-anchor="middle" font-size="17" fill="#45605e" stroke="#f6f2e9" stroke-width="4" paint-order="stroke">parent</text><path d="M554.0 40 L803.0 83" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#grandparent-paths-arrow)"/><text x="678.5" y="53.5" text-anchor="middle" font-size="17" fill="#45605e" stroke="#f6f2e9" stroke-width="4" paint-order="stroke">parent</text><path d="M554.0 126 L803.0 83" fill="none" stroke="#1d5a58" stroke-width="2.7" marker-end="url(#grandparent-paths-arrow)"/><text x="678.5" y="96.5" text-anchor="middle" font-size="17" fill="#45605e" stroke="#f6f2e9" stroke-width="4" paint-order="stroke">parent</text><rect x="86.0" y="60" width="108" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="140" y="90" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">June</text><rect x="446.0" y="17" width="108" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="500" y="47" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Alice</text><rect x="446.0" y="103" width="108" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="500" y="133" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Ben</text><rect x="806.0" y="60" width="108" height="46" rx="6" fill="#e4eddf" stroke="#1d5a58" stroke-width="2"/><text x="860" y="90" text-anchor="middle" font-size="21" font-weight="600" fill="#172d31">Sam</text></svg></figure><p class="prompt">On backtracking, why does Carol fail to give a third proof?</p>
+</section>
+<section id="search-options">
+<p class="kicker">42 / Design choices</p>
+<h2>Who drives the search?</h2>
+<div class="steps"><div><b>Prolog</b><span>Give the facts and a rule. Ask for a witness, then request another proof.</span></div><div><b>Python</b><span>Write the loop and the two checks. Append a witness or yield one at a time.</span></div><div><b>SQL</b><span>Join parent to itself on the middle person. Select the middle column to show each match.</span></div></div><p class="prompt">Which version makes the search procedure explicit, and which lets us ask for the relationship?</p>
+</section>
+<section id="slide-14">
+<p class="kicker">43 / Final project</p>
+<h2>Make one feature predictable</h2>
+<div class="steps"><div><b>Meaning</b><span>What should it do?</span></div><div><b>Mechanism</b><span>What must change?</span></div><div><b>Evidence</b><span>How will we know?</span></div></div><p class="prompt">One ordinary case. One boundary. One failure.</p>
+</section>
+</div></main>
+<script src="slide-assets/reveal.js"></script>
+<script>Reveal.initialize({width:1280,height:720,margin:0.06,center:true,hash:true,slideNumber:'c/t',transition:'none'});</script>
+</body>
+</html>
