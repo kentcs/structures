@@ -10,6 +10,7 @@ I added try, catch, finally, and throw to Vertex. The code starts from a copy of
 - `runner.py`: an uncaught error prints its name and message and exits with status 1
 - `test_try_catch.py`: new tests for the feature
 - `try-catch.v`: new demo program
+- `test_file_io.py`: two tests now read files as UTF-8 so they pass on Windows
 
 ## What I did not change
 
@@ -29,5 +30,3 @@ cd code
 python -m unittest discover
 python runner.py try-catch.v
 ```
-
-On Windows, set `PYTHONUTF8=1` first or two file tests fail.
