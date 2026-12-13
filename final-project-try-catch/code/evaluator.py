@@ -34,8 +34,8 @@ def is_object(value):
 
 
 # ===== FINAL PROJECT: exceptions =====
-# Exception that carries a thrown Vertex value up through Python's stack
 class VertexError(Exception):
+    """Exception that carries a thrown Vertex value up through Python's stack"""
     def __init__(self, value):
         super().__init__(value)
         self.value = value
@@ -55,8 +55,8 @@ ERROR_TYPES = {
 CATCHABLE_ERRORS = (VertexError, *ERROR_TYPES)
 
 
-# Function to turn a Python exception into the value a catch block receives
 def error_value(error):
+    """Turn a Python exception into the value a catch block receives"""
     if isinstance(error, VertexError): return error.value # Thrown values pass through unchanged
 
     # Built-in errors become a Vertex object with a name and message
@@ -64,8 +64,8 @@ def error_value(error):
     return {"name": error_name, "message": str(error)}
 
 
-# Function to describe an error that escaped every try block
 def uncaught_message(error):
+    """Describe an error that escaped every try block"""
     value = error_value(error)
     if is_object(value) and type(value.get("name")) is str and type(value.get("message")) is str:
         return f"{value['name']}: {value['message']}"

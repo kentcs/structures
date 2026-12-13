@@ -547,8 +547,8 @@ def parse_while_statement(tokens):
 
 
 # ===== FINAL PROJECT =====
-# Function to parse try { } catch (name) { } finally { }
 def parse_try_statement(tokens):
+    """Parse try { } catch (name) { } finally { }"""
     tokens = require(tokens, "try", "Expected 'try'")
     body, tokens = parse_block(tokens)
 
@@ -575,8 +575,8 @@ def parse_try_statement(tokens):
             "catch": catch_block, "finally": finally_block}, tokens
 
 
-# Function to parse throw <expression>
 def parse_throw_statement(tokens):
+    """Parse throw <expression>"""
     tokens = require(tokens, "throw", "Expected 'throw'")
     expression, tokens = parse_expression(tokens)
     return {"tag": "throw", "expression": expression}, tokens

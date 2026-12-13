@@ -18,8 +18,8 @@ from tokenizer import tokenize
 RUNNER = Path(__file__).with_name("runner.py")
 
 
-# Function to run Vertex source and return its result, environment, and printed lines
 def run(source):
+    """Run Vertex source and return its result, environment, and printed lines"""
     output = io.StringIO()
     with redirect_stdout(output):
         result, environment = evaluate_source(source)
