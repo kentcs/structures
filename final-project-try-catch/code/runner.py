@@ -15,6 +15,7 @@ if __name__ == "__main__":
         with open(program, "r", encoding="utf-8") as source_file:
             program = source_file.read().strip()
 
+    # Report an uncaught error with its name and message, then exit with status 1
     try:
         (value, status), _ = evaluate_source(program, source_path=source_path)
     except CATCHABLE_ERRORS as error:

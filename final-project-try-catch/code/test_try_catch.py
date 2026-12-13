@@ -1,3 +1,8 @@
+# Final Project - Try/Catch Error System Tests
+# Tests the tokenizer, parser, evaluator, and runner changes for try, catch, finally, and throw
+# 12/13/2026
+# Austin Sternberg
+
 import io
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -13,8 +18,8 @@ from tokenizer import tokenize
 RUNNER = Path(__file__).with_name("runner.py")
 
 
+# Function to run Vertex source and return its result, environment, and printed lines
 def run(source):
-    """Evaluate source and return (result, environment, printed lines)."""
     output = io.StringIO()
     with redirect_stdout(output):
         result, environment = evaluate_source(source)

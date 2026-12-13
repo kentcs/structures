@@ -546,10 +546,13 @@ def parse_while_statement(tokens):
     return {"tag": "while", "condition": condition, "body": body}, tokens
 
 
+# ===== FINAL PROJECT =====
+# Function to parse try { } catch (name) { } finally { }
 def parse_try_statement(tokens):
-    # ===== FINAL PROJECT =====
     tokens = require(tokens, "try", "Expected 'try'")
     body, tokens = parse_block(tokens)
+
+    # Parse the optional catch block and the name it binds
     catch_name = None
     catch_block = None
     if tokens[0]["tag"] == "catch":
@@ -559,17 +562,21 @@ def parse_try_statement(tokens):
         catch_name = tokens[0]["value"]
         tokens = require(tokens[1:], ")", "Expected ')' after catch name")
         catch_block, tokens = parse_block(tokens)
+
+    # Parse the optional finally block
     finally_block = None
     if tokens[0]["tag"] == "finally":
         finally_block, tokens = parse_block(tokens[1:])
+
+    # A try needs at least one of catch or finally
     if catch_block is None and finally_block is None:
         raise SyntaxError(f"Expected 'catch' or 'finally' after try block, got {tokens[0]}")
     return {"tag": "try", "body": body, "catch_name": catch_name,
             "catch": catch_block, "finally": finally_block}, tokens
 
 
+# Function to parse throw <expression>
 def parse_throw_statement(tokens):
-    # ===== FINAL PROJECT =====
     tokens = require(tokens, "throw", "Expected 'throw'")
     expression, tokens = parse_expression(tokens)
     return {"tag": "throw", "expression": expression}, tokens

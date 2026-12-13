@@ -34,15 +34,15 @@ def is_object(value):
 
 
 # ===== FINAL PROJECT: exceptions =====
+# Exception that carries a thrown Vertex value up through Python's stack
 class VertexError(Exception):
-    """A value thrown by a Vertex program, carried up through Python's stack."""
     def __init__(self, value):
         super().__init__(value)
         self.value = value
 
 
-# Interpreter errors a Vertex catch may see, and the name it sees them by.
-# Anything else (RecursionError, KeyError, ...) is an interpreter bug and stays uncaught.
+# Python errors a Vertex catch block can see, and the name Vertex shows for each
+# Anything not listed (RecursionError, KeyError, etc.) is an interpreter bug and stays uncaught
 ERROR_TYPES = {
     TypeError: "TypeError",
     ValueError: "ValueError",
@@ -55,16 +55,17 @@ ERROR_TYPES = {
 CATCHABLE_ERRORS = (VertexError, *ERROR_TYPES)
 
 
+# Function to turn a Python exception into the value a catch block receives
 def error_value(error):
-    """Return the Vertex value a catch block receives for a Python exception."""
-    if isinstance(error, VertexError):
-        return error.value
+    if isinstance(error, VertexError): return error.value # Thrown values pass through unchanged
+
+    # Built-in errors become a Vertex object with a name and message
     error_name = next(name for kind, name in ERROR_TYPES.items() if isinstance(error, kind))
     return {"name": error_name, "message": str(error)}
 
 
+# Function to describe an error that escaped every try block
 def uncaught_message(error):
-    """Describe an error that escaped every try, for the runner to report."""
     value = error_value(error)
     if is_object(value) and type(value.get("name")) is str and type(value.get("message")) is str:
         return f"{value['name']}: {value['message']}"
@@ -1004,34 +1005,34 @@ def evaluate(ast, environment):
     # ===== FINAL PROJECT: exceptions =====
     if ast["tag"] == "throw":
         value, status = evaluate(ast["expression"], environment)
-        if status is not None:
-            return value, status
+        if status is not None: return value, status # An exit while building the value still wins
         raise VertexError(value)
 
     if ast["tag"] == "try":
-        pending_error = None
+        pending_error = None # Error to rethrow once finally has run
+
+        # Run the try block, then the catch block if an error happened
         try:
             value, status = evaluate(ast["body"], environment)
         except CATCHABLE_ERRORS as error:
             if ast["catch"] is None:
                 pending_error = error
             else:
-                # Blocks have no scope of their own, so the catch name binds here too.
-                environment[ast["catch_name"]] = error_value(error)
+                environment[ast["catch_name"]] = error_value(error) # Blocks have no scope, so bind it here
                 try:
                     value, status = evaluate(ast["catch"], environment)
                 except CATCHABLE_ERRORS as rethrown:
                     pending_error = rethrown
-        # exit ends the program at once, the same as System.exit in Java: finally is skipped.
-        if pending_error is None and status == "exit":
-            return value, status
+
+        # Exit ends the program right away and skips finally, like System.exit in Java
+        if pending_error is None and status == "exit": return value, status
+
+        # Run finally, and let its own return, break, continue, exit, or throw replace the earlier result
         if ast["finally"] is not None:
-            # A finally that returns, breaks, continues, exits, or throws replaces the earlier outcome.
             finally_value, finally_status = evaluate(ast["finally"], environment)
-            if finally_status is not None:
-                return finally_value, finally_status
-        if pending_error is not None:
-            raise pending_error
+            if finally_status is not None: return finally_value, finally_status
+
+        if pending_error is not None: raise pending_error
         return value, status
 
     if ast["tag"] == "program":
